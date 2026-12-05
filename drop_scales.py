@@ -1,4 +1,4 @@
-# drop_down.py
+# drop_scales.py
 
 class DropDown():
     """Главный класс выбора масштаба"""

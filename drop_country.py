@@ -1,4 +1,4 @@
-# country.py
+# drop_country.py
 
 class Country():
     """Класс смены страны"""
