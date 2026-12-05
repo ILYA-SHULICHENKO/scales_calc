@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Калькулятор масштабов</title>
+	<link rel="stylesheet" href="styles/variables.css">
+	<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+	<div class="models-calc">
+	
+		<!-- Ряд 1: Ввод + выпадающие списки. -->
+		<div class="left-column">
+			<div class="input-group">
+				<!--Поле ввода размера стороны объекта-->
+				<input type="number" id="realSizeInput" min="0" step="any" placeholder="Размер объекта в мм">
+				<!-- Выбор страны -->
+				<select id="countrySize">
+					<option value="mm">RU(мм)</option>
+					<option value="in">US(дюймы)</option>
+				</select>
+			</div>
+			
+			<div class="input-group">
+				<!-- Поле первой модели -->
+				<input type="number" id="modelSizeInput" min="0" step="any" placeholder="Размер в масштабе">
+			
+				<!-- Выбор едениц -->
+				<select id="units"></select>
+				
+				<!-- Выбор первого масштаба-->
+				<select id="scales"></select>
+			</div>
+			
+			<div class="input-group">
+				<!-- Вывод в другом масштабе -->
+				<input type="number" id="another-scale-input" min="0" step="any" placeholder="Пересчет">
+			
+				<!-- Выбор второго масштаба -->
+				<select id="another-scale"></select>
+			</div>
+		</div>
+		
+		<div class="right-column">
+			<div class="button">
+				<!-- Кнопка Рассчитать (справа) -->
+				<button id="calcButton">Рассчитать</button>
+			</div>
+		</div>
+		
+	</div>
+</body>
+</html>

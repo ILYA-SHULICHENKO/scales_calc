@@ -1,0 +1,74 @@
+/*main.css*/
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/*Фон окна*/
+body {
+	background: var(--gray);
+	margin: 50px;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: var(--big);
+}
+
+/* Контейнер калькулятора: ставим левую и правую колонки рядом */
+.models-calc {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--ss);
+}
+
+/* Левая колонка с тремя строками */
+.left-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ss);
+}
+
+/* Строка внутри левой колонки */
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.right-column {
+	margin-left: var(--ss);
+}
+
+/* Общие стили для ВСЕХ полей, списков и кнопок сразу */
+input, select, button {
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--sm);
+  height: 36px;
+  border: none;
+  box-shadow: none;
+  padding: 0 var(--ss);
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+/* Убираем внутреннюю тень только у полей ввода, сохраняя стрелочку у select */
+input {
+  max-width: 250px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Индивидуальные настройки для кнопки справа */
+#calcButton {
+  cursor: pointer;
+  padding: 0 16px;
+  min-height: 130px;
+}
+
+#calcButton:hover {
+  opacity: 0.9;
+}
