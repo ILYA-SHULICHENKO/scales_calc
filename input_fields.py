@@ -5,8 +5,8 @@ from decimal import Decimal
 class MainInput:
     """Главный класс полей ввода"""
 
-    def __init__(self, real_size_input):
-        cleaned = re.sub(r'[^0-9.]', '', real_size_input)
+    def __init__(self, size_input):
+        cleaned = re.sub(r'[^0-9.]', '', size_input)
 
         if cleaned:
             self.result = Decimal(cleaned)
@@ -21,5 +21,4 @@ class RealObject(MainInput):
 
 class Models(MainInput):
     """Модель в определенном масштабе"""
-    def __init__(self):
-            pass
+    pass
