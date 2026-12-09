@@ -4,48 +4,94 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Калькулятор масштабов</title>
-	<link rel="stylesheet" href="styles/variables.css">
-	<link rel="stylesheet" href="styles/main.css">
+	<!-- 1. Подключаем CSS из папки static/styles/ -->
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles/variables.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
 </head>
 <body>
-	<div class="models-calc">
-	
-		<!-- Ряд 1: Ввод + выпадающие списки. -->
+	<!-- 2. Оборачиваем калькулятор в форму с отправкой POST -->
+	<form method="POST" class="models-calc">
+
+		<!-- Скрытое поле, которое запоминает, какое из 3 полей меняли последним -->
+		<input type="hidden" id="active_field" name="active_field" value="{{ active_field }}">
+
+		<div class="calc-header">
+			<h1>Расчеты масштабов</h1>
+			<p>для моделистов</p>
+		</div>
 		<div class="left-column">
-			<div class="input-group">
-				<!--Поле ввода размера стороны объекта-->
-				<input type="number" id="realSizeInput" min="0" step="any" placeholder="Размер объекта в мм">
-				<!-- Выбор страны -->
-				<select id="countrySize"></select>
-			</div>
 			
+			<!-- Ряд 1: Реальный объект + Страна -->
 			<div class="input-group">
-				<!-- Поле первой модели -->
-				<input type="number" id="modelSizeInput" min="0" step="any" placeholder="Размер в масштабе">
-			
-				<!-- Выбор едениц -->
-				<select id="units"></select>
+				<input type="number" id="realSizeInput" name="realSizeInput" value="{{ res_real }}"
+					oninput="document.getElementById('active_field').value=this.name"
+					min="0" step="any" placeholder="Размер объекта">
 				
-				<!-- Выбор первого масштаба-->
-				<select id="scales"></select>
+				<select id="countrySize" name="countrySize">
+					{% for code, item in countries.items() %}
+						<option value="{{ item.value }}" {% if code == selected_country %}selected{% endif %}>
+							{{ item.label }}
+						</option>
+					{% endfor %}
+				</select>
 			</div>
 			
+			<!-- Ряд 2: Первая модель + Единицы + Первый масштаб -->
 			<div class="input-group">
-				<!-- Вывод в другом масштабе -->
-				<input type="number" id="another-scale-input" min="0" step="any" placeholder="Пересчет">
+				<input type="number" id="modelSizeInput" name="modelSizeInput" value="{{ res_model_1 }}"
+			       oninput="document.getElementById('active_field').value=this.name"
+			       min="0" step="any" placeholder="Размер в масштабе">
 			
-				<!-- Выбор второго масштаба -->
-				<select id="another-scale"></select>
+				<select id="units" name="units">
+					{% for code, item in units.items() %}
+						<option value="{{ code }}" {% if code == selected_unit %}selected{% endif %}>
+							{{ item.label }}
+						</option>
+					{% endfor %}
+				</select>
+
+				<!-- Первый масштаб -->
+				<select id="scales" name="scales">
+					{% for s in scales %}
+						<option value="{{ s.value }}" {% if s.value|string == selected_scale_1 %}selected{% endif %}>
+							{{ s.label }}
+						</option>
+					{% endfor %}
+				</select>
+			</div>
+			
+			<!-- Ряд 3: Вторая модель + Второй масштаб -->
+			<div class="input-group">
+				<input type="number" id="another-scale-input" name="another-scale-input" value="{{ res_model_2 }}"
+			       oninput="document.getElementById('active_field').value=this.name"
+			       min="0" step="any" placeholder="Пересчет">
+
+				<select id="another-units" name="another-units">
+					{% for code, item in units.items() %}
+						<option value="{{ code }}" {% if code == selected_unit_2 %}selected{% endif %}>
+							{{ item.label }}
+						</option>
+					{% endfor %}
+				</select>
+
+
+				<select id="another-scale" name="another-scale">
+					{% for s in scales %}
+						<option value="{{ s.value }}" {% if s.value|string == selected_scale_2 %}selected{% endif %}>
+							{{ s.label }}
+						</option>
+					{% endfor %}
+				</select>
 			</div>
 		</div>
 		
+		<!-- Правая колонка с кнопкой отправки формы -->
 		<div class="right-column">
 			<div class="button">
-				<!-- Кнопка Рассчитать (справа) -->
-				<button id="calcButton">Рассчитать</button>
+				<button type="submit" id="calcButton">Рассчитать</button>
 			</div>
 		</div>
 		
-	</div>
+	</form>
 </body>
 </html>

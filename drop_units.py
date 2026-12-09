@@ -22,7 +22,7 @@ class Units:
 
     def get_units_list(self, country_code):
         """Возвращает словарь единиц только для выбранной страны (для отрисовки в HTML)"""
-        return self.units.get(country_code, self.units["mm"])
+        return self.units.get(country_code, self.units["ru"])
 
     def convert_to(self, country_code, unit_code):
         """Возвращает множитель для перевода в миллиметры"""

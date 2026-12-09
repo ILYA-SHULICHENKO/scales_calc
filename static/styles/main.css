@@ -17,6 +17,19 @@ body {
 	font-size: var(--big);
 }
 
+.calc-header {
+  grid-column: 1 / -1; /* Растягивает шапку на всю ширину обеих колонок */
+}
+
+h1 {
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 16px 0;
+  opacity: 0.8;
+}
 /* Контейнер калькулятора: ставим левую и правую колонки рядом */
 .models-calc {
 	display: grid;
@@ -55,6 +68,10 @@ input, select, button {
   outline: none;
 }
 
+#countrySize {
+  width: 100%;
+  max-width: 200px;
+}
 /* Убираем внутреннюю тень только у полей ввода, сохраняя стрелочку у select */
 input {
   max-width: 250px;
